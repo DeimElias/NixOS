@@ -629,7 +629,13 @@
                 match = {
                   initial_class = "rustdesk";
                 };
-                fullscreen = true;
+                fullscreen_state = "2 0";
+              }
+              {
+                match = {
+                  initial_title = "Kindle";
+                };
+                fullscreen_state = "2 0";
               }
             ];
             gesture = {
@@ -651,6 +657,11 @@
         enable = true;
         systemd = {
           enable = true;
+          environment = [
+            ''QT_QPA_PLATFORM="wayland;xcb"''
+            "RUSTICL_ENABLE=radeonsi"
+            "OCL_ICD_VENDORS=/run/opengl-driver/etc/OpenCL/vendors"
+          ];
         };
         cli = {
           enable = true; # Also add caelestia-cli to path
